@@ -1,10 +1,13 @@
 import argparse
+import json
+import os
 from typing import Any, Callable, Iterator, TypedDict
 
 from langchain_core.output_parsers import JsonOutputParser
 from langchain_core.prompts import PromptTemplate
 from langchain_ollama import ChatOllama
 from langgraph.graph import END, StateGraph
+from pydantic import BaseModel
 
 from prompts import (
     LESSON_PROMPT,
@@ -42,6 +45,7 @@ NUM_OF_SHORT_ANSWERS = 2
 NUM_OF_LONG_ANSWERS = 1
 
 MODEL_NAME = "ministral-3:3b"
+MAX_RETRIES = 3  # attempts per paragraph before giving up
 
 PARAGRAPH_INPUTS = [
     "topic", "lesson_name", "section_id", "section_name",
@@ -55,9 +59,6 @@ class BookState(TypedDict, total=False):
     output_path: str
     lessons: list[dict[str, Any]]
     book: dict[str, Any]
-
-
-llm = ChatOllama(model=MODEL_NAME, temperature=0.3)
 
 
 # ---------------------------------------------------------------------------
@@ -84,6 +85,9 @@ def make_chain(template: str, schema, input_variables: list[str], **partials: st
             "format_instructions": parser.get_format_instructions(),
         },
     )
+    llm = ChatOllama(
+        model=MODEL_NAME, temperature=0.3, format=schema.model_json_schema()
+    )
     return prompt | llm | parser
 
 
@@ -105,15 +109,93 @@ def paragraph_inputs(lesson: dict, section: dict, paragraph: dict, state: BookSt
     }
 
 
+def load_progress(path: str, topic: str) -> list[dict[str, Any]]:
+    """Load lessons from an existing output file so generation can resume."""
+    if not os.path.exists(path):
+        return []
+
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        lessons = data["lessons"]
+        if not isinstance(lessons, list):
+            raise TypeError("'lessons' is not a list")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise SystemExit(
+            f"Cannot resume from {path}: {exc}. Fix the file or run with --fresh."
+        )
+
+    if data.get("topic") not in (None, topic):
+        raise SystemExit(
+            f'{path} was generated for topic "{data.get("topic")}", not "{topic}". '
+            f"Use a different --output or run with --fresh."
+        )
+
+    # Migrate older files where quizzes sat directly on the paragraph.
+    for _, _, paragraph in iter_paragraphs({"lessons": lessons}):  # type: ignore[arg-type]
+        legacy_quizzes = paragraph.pop("quizzes", None)
+        exercises = ensure_exercises(paragraph)
+        if legacy_quizzes and not exercises.get("quizzes"):
+            exercises["quizzes"] = legacy_quizzes
+        exercises.setdefault("quizzes", [])
+
+    return lessons
+
+
+def exercise_items(paragraph: dict, key: str) -> list:
+    return paragraph.get("exercises", {}).get(key) or []
+
+
+def paragraphs_complete(section: dict) -> bool:
+    paragraphs = section.get("paragraphs") or []
+    return len(paragraphs) == NUM_OF_PARAGRAPH and all(
+        (p.get("content") or "").strip() for p in paragraphs
+    )
+
+
 def run_for_each_paragraph(
     state: BookState,
     chain,
+    schema: type[BaseModel],
     process: Callable[[dict, dict], None],
+    key: str,
+    expected: int,
 ) -> BookState:
-    """Invoke `chain` once per paragraph, hand the result to `process`, then save."""
+    """For each paragraph still missing `key` items: invoke, validate, process.
+
+    Paragraphs that already hold `expected` items under exercises[key] are
+    skipped, which is what makes a rerun resume where it stopped. Malformed
+    model output is retried up to MAX_RETRIES times before aborting.
+    """
     for lesson, section, paragraph in iter_paragraphs(state):
-        result = chain.invoke(paragraph_inputs(lesson, section, paragraph, state))
-        process(paragraph, result)
+        if len(exercise_items(paragraph, key)) == expected:
+            print(f'[skip] {key} already done for {paragraph["id"]}')
+            continue
+
+        inputs = paragraph_inputs(lesson, section, paragraph, state)
+        last_error: Exception | None = None
+
+        for attempt in range(1, MAX_RETRIES + 1):
+            raw = None
+            try:
+                raw = chain.invoke(inputs)
+                result = schema.model_validate(raw).model_dump()
+                process(paragraph, result)
+                break
+            except (ValueError, KeyError) as exc:  # includes pydantic + parser errors
+                last_error = exc
+                print(
+                    f'[retry {attempt}/{MAX_RETRIES}] {schema.__name__} '
+                    f'for {paragraph["id"]}: {exc}'
+                )
+                if raw is not None:
+                    print(f"  raw model output: {json.dumps(raw, ensure_ascii=False)[:800]}")
+        else:
+            raise RuntimeError(
+                f'{schema.__name__} failed for {paragraph["id"]} '
+                f"after {MAX_RETRIES} attempts"
+            ) from last_error
+
         save_progress(state)
     return state
 
@@ -135,6 +217,10 @@ def ensure_exercises(paragraph: dict) -> dict:
 # ---------------------------------------------------------------------------
 
 def generate_lessons(state: BookState) -> BookState:
+    if state.get("lessons"):
+        print("[skip] lessons already generated")
+        return state
+
     chain = make_chain(
         LESSON_PROMPT, LessonListOutput, ["topic"],
         num_of_lesson=str(NUM_OF_LESSON),
@@ -162,6 +248,10 @@ def generate_sections(state: BookState) -> BookState:
     )
 
     for lesson in state["lessons"]:
+        if len(lesson.get("sections") or []) == NUM_OF_SECTION:
+            print(f'[skip] sections already done for {lesson["id"]}')
+            continue
+
         result = chain.invoke({
             "topic": state["topic"],
             "lesson_id": lesson["id"],
@@ -189,6 +279,10 @@ def generate_paragraphs(state: BookState) -> BookState:
 
     for lesson in state["lessons"]:
         for section in lesson["sections"]:
+            if paragraphs_complete(section):
+                print(f'[skip] paragraphs already done for {section["id"]}')
+                continue
+
             result = chain.invoke({
                 "topic": state["topic"],
                 "lesson_name": lesson["name"],
@@ -260,7 +354,9 @@ def generate_quizzes(state: BookState) -> BookState:
 
         ensure_exercises(paragraph)["quizzes"] = quizzes
 
-    return run_for_each_paragraph(state, chain, process)
+    return run_for_each_paragraph(
+        state, chain, QuizListOutput, process, "quizzes", NUM_OF_QUIZZES
+    )
 
 
 def generate_fill_blanks(state: BookState) -> BookState:
@@ -293,7 +389,9 @@ def generate_fill_blanks(state: BookState) -> BookState:
             })
         ensure_exercises(paragraph)["fill_in_the_blanks"] = exercises
 
-    return run_for_each_paragraph(state, chain, process)
+    return run_for_each_paragraph(
+        state, chain, FillBlankListOutput, process, "fill_in_the_blanks", NUM_OF_FILL_BLANKS
+    )
 
 
 def generate_match_columns(state: BookState) -> BookState:
@@ -327,7 +425,9 @@ def generate_match_columns(state: BookState) -> BookState:
             })
         ensure_exercises(paragraph)["match_the_columns"] = exercises
 
-    return run_for_each_paragraph(state, chain, process)
+    return run_for_each_paragraph(
+        state, chain, MatchColumnsListOutput, process, "match_the_columns", NUM_OF_MATCH_PAIRS
+    )
 
 
 def generate_true_false(state: BookState) -> BookState:
@@ -353,7 +453,9 @@ def generate_true_false(state: BookState) -> BookState:
             })
         ensure_exercises(paragraph)["true_false"] = exercises
 
-    return run_for_each_paragraph(state, chain, process)
+    return run_for_each_paragraph(
+        state, chain, TrueFalseListOutput, process, "true_false", NUM_OF_TRUE_FALSE
+    )
 
 
 def generate_short_answers(state: BookState) -> BookState:
@@ -375,7 +477,9 @@ def generate_short_answers(state: BookState) -> BookState:
             for index, item in enumerate(items, start=1)
         ]
 
-    return run_for_each_paragraph(state, chain, process)
+    return run_for_each_paragraph(
+        state, chain, ShortAnswerListOutput, process, "short_answers", NUM_OF_SHORT_ANSWERS
+    )
 
 
 def generate_long_answers(state: BookState) -> BookState:
@@ -397,7 +501,9 @@ def generate_long_answers(state: BookState) -> BookState:
             for index, item in enumerate(items, start=1)
         ]
 
-    return run_for_each_paragraph(state, chain, process)
+    return run_for_each_paragraph(
+        state, chain, LongAnswerListOutput, process, "long_answers", NUM_OF_LONG_ANSWERS
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -447,13 +553,17 @@ def main() -> None:
     cli.add_argument("topic", help="Topic for the textbook")
     cli.add_argument("--topic-name", default=None, help="Display name for the topic")
     cli.add_argument("--output", default="book.json", help="Output JSON file")
+    cli.add_argument(
+        "--fresh", action="store_true",
+        help="Ignore any existing output file and start from scratch",
+    )
     args = cli.parse_args()
 
     initial_state: BookState = {
         "topic": args.topic,
         "topic_name": args.topic_name or args.topic,
         "output_path": args.output,
-        "lessons": [],
+        "lessons": [] if args.fresh else load_progress(args.output, args.topic),
     }
 
     save_progress(initial_state)
