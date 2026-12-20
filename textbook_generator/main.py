@@ -34,6 +34,7 @@ from schemas import (
     ShortAnswerListOutput,
     LongAnswerListOutput,
 )
+from checksums import add_checksums
 from utils import merge_book, save_book
  
 try:  # optional: pip install json-repair
@@ -71,6 +72,7 @@ PARAGRAPH_INPUTS = [
  
 class BookState(TypedDict, total=False):
     topic: str
+    topic_code: str
     topic_name: str
     output_path: str
     lessons: list[dict[str, Any]]
@@ -91,6 +93,9 @@ def save_progress(state: BookState) -> None:
         "name": state.get("topic_name", state["topic"]),
         "lessons": state.get("lessons", []),
     }
+    # Refresh every checksum before writing, so each item has one as soon as it
+    # exists and it is updated whenever the item changes (e.g. a vector backfill).
+    add_checksums(progress, recompute=True)
     save_book(progress, state["output_path"])
  
  
@@ -196,6 +201,7 @@ def load_progress(path: str, topic: str) -> list[dict[str, Any]]:
         for pair in exercises.get("match_the_columns", []):
             pair.pop("answer", None)
  
+    add_checksums({"lessons": lessons}, recompute=True)
     return lessons
  
  
@@ -340,7 +346,11 @@ def generate_lessons(state: BookState) -> BookState:
     result = chain.invoke({"topic": state["topic"]})
  
     lessons = [
-        {"id": f"T01-L{index:02d}", "name": lesson["name"], "sections": []}
+        {
+            "id": f'{state.get("topic_code", "T01")}-L{index:02d}',
+            "name": lesson["name"],
+            "sections": [],
+        }
         for index, lesson in enumerate(result["lessons"], start=1)
     ]
  
@@ -634,6 +644,8 @@ def merge(state: BookState) -> BookState:
         topic_name=state.get("topic_name", state["topic"]),
         lessons=state["lessons"],
     )
+    if isinstance(state["book"], dict):
+        add_checksums(state["book"], recompute=True)
     save_book(state["book"], state["output_path"])
     return state
  
@@ -672,6 +684,11 @@ def main() -> None:
     cli.add_argument("--topic-name", default=None, help="Display name for the topic")
     cli.add_argument("--output", default="book.json", help="Output JSON file")
     cli.add_argument(
+        "--topic-code", default="T01",
+        help="Prefix for generated ids (default T01). Use a different code per topic "
+             "so ids stay unique when several books are loaded into one database.",
+    )
+    cli.add_argument(
         "--fresh", action="store_true",
         help="Ignore any existing output file and start from scratch",
     )
@@ -680,6 +697,7 @@ def main() -> None:
     initial_state: BookState = {
         "topic": args.topic,
         "topic_name": args.topic_name or args.topic,
+        "topic_code": args.topic_code,
         "output_path": args.output,
         "lessons": [] if args.fresh else load_progress(args.output, args.topic),
     }
