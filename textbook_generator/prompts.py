@@ -79,12 +79,21 @@ Requirements:
 - Do not repeat a question or test the same fact in different wording.
 - Each question must have exactly four distinct answer options.
 - Provide exactly one correct answer for each question.
-- The `answer` must be the complete text of the correct option, copied exactly.
+- The `answer` must be only the letter of the correct option: "A" for the first option in
+  `options`, "B" for the second, "C" for the third, "D" for the fourth.
+- Check that the option you mark as correct is really correct according to the paragraph.
 - The other three options must be plausible but incorrect based on the paragraph.
 - Do not use "all of the above" or "none of the above".
 - Do not include explanations or hints.
 - Use only information supported by the paragraph.
 - Return only the JSON object matching the schema.
+
+Example of the required output shape (content is illustrative only):
+{{"quizzes": [
+  {{"question": "Which gas do plants absorb for photosynthesis?",
+    "options": ["Oxygen", "Carbon dioxide", "Nitrogen", "Helium"],
+    "answer": "B"}}
+]}}
 
 {format_instructions}
 """
@@ -105,7 +114,14 @@ Requirements:
 - Each item must test a different fact; do not repeat facts.
 - Do not introduce facts that are not supported by the paragraph.
 - Avoid clues that reveal the answers to other items.
+- Every item MUST contain both a `question` key and an `answer` key.
 - Return only the JSON object matching the schema.
+
+Example of the required output shape (content is illustrative only):
+{{"fill_in_the_blanks": [
+  {{"question": "Plants make food through a process called __________.", "answer": "photosynthesis"}},
+  {{"question": "The green pigment that absorbs sunlight is __________.", "answer": "chlorophyll"}}
+]}}
 
 {format_instructions}
 """
@@ -123,7 +139,7 @@ Requirements:
 - Each item is one matching pair.
 - `column_a` is the prompt or term shown in Column A.
 - `column_b` is the corresponding definition, description, or match shown in Column B.
-- `answer` must contain the exact matching text from Column B (identical to `column_b`).
+- Each item must contain only the keys `column_a` and `column_b`; do not add an answer key.
 - Make all pairs distinct and ensure each match is unambiguous.
 - Do not rely on item order to indicate the answer.
 - Do not introduce facts that are not supported by the paragraph.

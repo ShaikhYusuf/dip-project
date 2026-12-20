@@ -1,6 +1,6 @@
 from typing import List
 
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import BaseModel, Field, field_validator
 
 
 # ---------------------------------------------------------------------------
@@ -19,13 +19,8 @@ class QuizItem(BaseModel):
             raise ValueError("Quiz options must be unique.")
         return options
 
-    @model_validator(mode="after")
-    def answer_must_match_an_option(self):
-        if self.answer.strip().casefold() not in {
-            option.strip().casefold() for option in self.options
-        }:
-            raise ValueError("The answer must match one of the four options.")
-        return self
+    # `answer` is a letter (A-D) or option text; main.resolve_answer_index()
+    # converts it to a zero-based index, so it is not checked strictly here.
 
 
 class FillBlankItem(BaseModel):
@@ -36,13 +31,6 @@ class FillBlankItem(BaseModel):
 class MatchPairItem(BaseModel):
     column_a: str
     column_b: str
-    answer: str
-
-    @model_validator(mode="after")
-    def answer_must_match_column_b(self):
-        if self.answer.strip().casefold() != self.column_b.strip().casefold():
-            raise ValueError("The answer must equal the text of column_b.")
-        return self
 
 
 class TrueFalseItem(BaseModel):
