@@ -1,20 +1,26 @@
 from pydantic import BaseModel
 from typing import List
 
-class PlannerOutput(BaseModel):
-    topic: str
-    lessons: List[str]
-
-class StructureNode(BaseModel):
-    id: str
-    content: str
-
-class StructureOutput(BaseModel):
-    nodes: List[StructureNode]
-
 class ParagraphNode(BaseModel):
     id: str
     content: str
 
-class ParagraphOutput(BaseModel):
+class SubSectionNode(BaseModel):
+    id: str
+    name: str
     paragraphs: List[ParagraphNode]
+
+class SectionNode(BaseModel):
+    id: str
+    name: str
+    subsection: List[SubSectionNode]
+
+class LessonNode(BaseModel):
+    id: str
+    name: str
+    sections: List[SectionNode]
+
+class TopicNode(BaseModel):
+    topic: str
+    name: str
+    lessons: List[LessonNode]

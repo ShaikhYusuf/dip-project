@@ -1,7 +1,9 @@
-PLANNER_PROMPT = """
+
+LESSON_PROMPT = """
 You are an expert textbook planner.
 
-Create 4–6 lessons for a book on the topic below.
+Rules:
+1. Each topic MUST contain {num_of_lesson} lesson only.
 
 Topic:
 {topic}
@@ -10,7 +12,7 @@ Topic:
 """
 
 
-STRUCTURE_PROMPT = """
+SECTION_PROMPT = """
 Generate a hierarchical textbook structure.
 
 Hierarchy rules:
@@ -20,10 +22,8 @@ L = Lesson
 S = Section
 
 Rules:
-
-1. There must be exactly ONE topic node.
-2. Each lesson MUST contain 3 to 5 sections.
-3. Sections MUST follow this format:
+1. Each lesson MUST contain {num_of_section} sections.
+2. Sections MUST follow this format:
 
 T01-L01-S01
 T01-L01-S02
@@ -56,9 +56,11 @@ Lessons:
 PARAGRAPH_PROMPT = """
 Write detailed paragraphs for a section.
 
-Rules:
-- Generate 2–4 subsections
-- Each paragraph 4–6 sentences
+Topic:
+{topic}
+
+Lessons:
+{lesson}
 
 Section ID:
 {section_id}
@@ -66,10 +68,10 @@ Section ID:
 Section Title:
 {section_title}
 
-Subsection IDs must follow:
+Each paragraph must follow the following format:
 
-T01-L01-S01-SS01
-T01-L01-S01-SS02
+T01-L01-S01-P01
+T01-L01-S01-P02
 
 {format_instructions}
 """

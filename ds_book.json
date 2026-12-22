@@ -1,0 +1,56 @@
+{
+    "nodes": [
+        {
+            "id": "T01",
+            "content": "Data Structure"
+        },
+        {
+            "id": "T01-L01",
+            "content": "Introduction to Data Structures: Concepts of Arrays, Linked Lists, and Their Applications"
+        },
+        {
+            "id": "T01-L01-S01",
+            "content": "Basic Definitions of Arrays and Linked Lists"
+        },
+        {
+            "id": "T01-L01-S02",
+            "content": "Traversal Techniques for Arrays and Linked Lists"
+        },
+        {
+            "id": "T01-L01-S03",
+            "content": "Insertion and Deletion Operations in Arrays and Linked Lists"
+        },
+        {
+            "id": "T01-L02",
+            "content": "Stacks and Queues: LIFO and FIFO Principles"
+        },
+        {
+            "id": "T01-L02-S01",
+            "content": "Principles of LIFO (Last-In-First-Out) and FIFO (First-In-First-Out)"
+        },
+        {
+            "id": "T01-L02-S02",
+            "content": "Implementation Using Arrays and Linked Lists"
+        },
+        {
+            "id": "T01-L02-S03",
+            "content": "Practical Applications (e.g., DFS/BFS, Task Scheduling)"
+        },
+        {
+            "id": "T01-L03",
+            "content": "Trees and Graphs: Hierarchical Data Representation"
+        },
+        {
+            "id": "T01-L03-S01",
+            "content": "Binary Trees and Binary Search Trees (BSTs)"
+        },
+        {
+            "id": "T01-L03-S02",
+            "content": "Graph Traversal Methods (DFS/BFS)"
+        },
+        {
+            "id": "T01-L03-S03",
+            "content": "Basic Graph Algorithms (Pathfinding, Cycle Detection)"
+        }
+    ]
+}

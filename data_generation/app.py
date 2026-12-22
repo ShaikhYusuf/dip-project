@@ -5,7 +5,7 @@ from graph import build_graph
 logging.basicConfig(level=logging.INFO)
 
 graph = build_graph()
-topic = "Operating Systems"
+topic = "Data Structure"
 result = graph.invoke({
     "topic": topic
 })
