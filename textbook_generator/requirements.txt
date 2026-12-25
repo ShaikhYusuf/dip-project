@@ -1,4 +1,6 @@
-langgraph
-langchain-core
-langchain-ollama
+langgraph>=0.2.76,<0.3.0
+langchain-core==0.3.29
+langchain-ollama>=0.2.2,<0.3.0
+langsmith>=0.1.125,<0.3.0
 pydantic>=2
+psycopg[binary]>=3.2

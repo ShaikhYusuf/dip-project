@@ -9,7 +9,7 @@
 Usage:
     pip install "psycopg[binary]" pydantic
     export PGPASSWORD=...            # preferred over --password
-    python load_to_postgres.py book.json --host localhost --user postgres --dbname textbook
+    python load_to_postgres.py book.json --host localhost --user postgres --dbname tenanta --schema tenanta
 """
 import argparse
 import json
@@ -171,6 +171,20 @@ def ensure_database(args: argparse.Namespace) -> None:
             raise SystemExit(
                 f'User "{args.user}" is not allowed to create databases: {exc}'
             ) from exc
+
+
+def ensure_schema(args: argparse.Namespace) -> None:
+    """Create the target schema and make it the default table namespace."""
+    with psycopg.connect(**connection_params(args), dbname=args.dbname) as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                sql.SQL("CREATE SCHEMA IF NOT EXISTS {}").format(
+                    sql.Identifier(args.schema)
+                )
+            )
+            cur.execute(
+                sql.SQL("SET search_path TO {}").format(sql.Identifier(args.schema))
+            )
  
  
 def check_topic_conflicts(cur: psycopg.Cursor, book: dict[str, Any]) -> None:
@@ -248,7 +262,12 @@ def main() -> None:
         "--password", default=os.getenv("PGPASSWORD"),
         help="Database password (prefer the PGPASSWORD environment variable)",
     )
-    cli.add_argument("--dbname", default=os.getenv("PGDATABASE", "textbook"))
+    cli.add_argument("--dbname", default=os.getenv("PGDATABASE", "tenanta"))
+    cli.add_argument(
+        "--schema",
+        default=os.getenv("PGSCHEMA", os.getenv("TENANT_1_ID", "tenanta")),
+        help="Existing tenant schema to store the generated textbook tables in",
+    )
     cli.add_argument(
         "--maintenance-db", default="postgres",
         help="Existing database used to create --dbname when it is missing",
@@ -282,11 +301,15 @@ def main() -> None:
         return
  
     ensure_database(args)
+    ensure_schema(args)
  
     stats: dict[str, dict[str, int]] = {}
     # One transaction: committed on success, rolled back if anything fails.
     with psycopg.connect(**connection_params(args), dbname=args.dbname) as conn:
         with conn.cursor() as cur:
+            cur.execute(
+                sql.SQL("SET search_path TO {}").format(sql.Identifier(args.schema))
+            )
             for statement in DDL:
                 cur.execute(statement)
             check_topic_conflicts(cur, book)

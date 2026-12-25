@@ -1,0 +1,36 @@
+{
+  "topic": "environmental studies",
+  "name": "Environmental Studies",
+  "chapters": [
+    {
+      "name": "Environment",
+      "subtopics": [
+        "Meaning and Components of the Environment",
+        "Natural and Human-Made Environments",
+        "Human Activities and Environmental Change",
+        "Pollution and Its Effects",
+        "Environmental Conservation and Sustainability"
+      ]
+    },
+    {
+      "name": "Energy Resources",
+      "subtopics": [
+        "Renewable and Non-Renewable Energy",
+        "Solar Energy",
+        "Wind and Hydropower",
+        "Fossil Fuels and Nuclear Energy",
+        "Energy Conservation and Sustainable Use"
+      ]
+    },
+    {
+      "name": "Ecosystem and Biodiversity",
+      "subtopics": [
+        "Ecosystem Structure and Function",
+        "Food Chains, Food Webs, and Energy Flow",
+        "Levels and Importance of Biodiversity",
+        "Threats to Biodiversity and Habitat Loss",
+        "Conservation of Ecosystems and Biodiversity"
+      ]
+    }
+  ]
+}

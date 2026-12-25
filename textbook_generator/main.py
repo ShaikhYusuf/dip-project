@@ -75,6 +75,7 @@ class BookState(TypedDict, total=False):
     topic_code: str
     topic_name: str
     output_path: str
+    outline: list[dict[str, Any]]
     lessons: list[dict[str, Any]]
     book: dict[str, Any]
  
@@ -205,6 +206,68 @@ def load_progress(path: str, topic: str) -> list[dict[str, Any]]:
     return lessons
  
  
+def load_outline(path: str) -> dict[str, Any]:
+    """Load and validate fixed chapter and subtopic names for a book."""
+    try:
+        with open(path, encoding="utf-8") as file:
+            outline = json.load(file)
+    except (OSError, ValueError) as exc:
+        raise SystemExit(f"Cannot load outline from {path}: {exc}") from exc
+
+    if not isinstance(outline, dict):
+        raise SystemExit(f"Outline {path} must contain a JSON object.")
+
+    chapters = outline.get("chapters")
+    if not isinstance(chapters, list) or not chapters:
+        raise SystemExit(f"Outline {path} must contain a non-empty chapters array.")
+
+    for chapter_index, chapter in enumerate(chapters, start=1):
+        if not isinstance(chapter, dict) or not isinstance(chapter.get("name"), str):
+            raise SystemExit(f"Outline chapter {chapter_index} needs a name.")
+        chapter["name"] = chapter["name"].strip()
+        subtopics = chapter.get("subtopics")
+        if not chapter["name"] or not isinstance(subtopics, list) or not subtopics:
+            raise SystemExit(
+                f"Outline chapter {chapter_index} needs a name and subtopics."
+            )
+        if any(not isinstance(subtopic, str) or not subtopic.strip() for subtopic in subtopics):
+            raise SystemExit(
+                f"Every subtopic in outline chapter {chapter_index} needs a name."
+            )
+        normalized_subtopics = [subtopic.strip() for subtopic in subtopics]
+        if len({name.casefold() for name in normalized_subtopics}) != len(subtopics):
+            raise SystemExit(
+                f"Outline chapter {chapter_index} contains duplicate subtopics."
+            )
+        chapter["subtopics"] = normalized_subtopics
+
+    if len({chapter["name"].casefold() for chapter in chapters}) != len(chapters):
+        raise SystemExit(f"Outline {path} contains duplicate chapter names.")
+
+    return outline
+
+
+def validate_lessons_match_outline(
+    lessons: list[dict[str, Any]], outline: list[dict[str, Any]]
+) -> None:
+    if len(lessons) != len(outline):
+        raise SystemExit(
+            "Existing output does not match the supplied outline. "
+            "Use --fresh or choose a new --output path."
+        )
+
+    for lesson, chapter in zip(lessons, outline):
+        section_names = [section.get("name") for section in lesson.get("sections", [])]
+        if (
+            lesson.get("name") != chapter["name"]
+            or section_names != chapter["subtopics"]
+        ):
+            raise SystemExit(
+                "Existing output does not match the supplied outline. "
+                "Use --fresh or choose a new --output path."
+            )
+
+
 def exercise_items(paragraph: dict, key: str) -> list:
     return paragraph.get("exercises", {}).get(key) or []
  
@@ -318,12 +381,24 @@ def run_for_each_paragraph(
     return state
  
  
-def require_count(items: list, expected: int, label: str, paragraph_id: str) -> list:
-    if len(items) != expected:
+def require_count(
+    items: list,
+    expected: int,
+    label: str,
+    paragraph_id: str,
+    *,
+    allow_extra: bool = False,
+) -> list:
+    if len(items) < expected or (len(items) != expected and not allow_extra):
         raise ValueError(
             f"Expected {expected} {label} for {paragraph_id}, received {len(items)}"
         )
-    return items
+    if len(items) > expected:
+        print(
+            f"[trim] Keeping the first {expected} of {len(items)} generated "
+            f"{label} for {paragraph_id}"
+        )
+    return items[:expected] if allow_extra else items
  
  
 def ensure_exercises(paragraph: dict) -> dict:
@@ -336,9 +411,32 @@ def ensure_exercises(paragraph: dict) -> dict:
  
 def generate_lessons(state: BookState) -> BookState:
     if state.get("lessons"):
+        if state.get("outline"):
+            validate_lessons_match_outline(state["lessons"], state["outline"])
         print("[skip] lessons already generated")
         return state
  
+    if state.get("outline"):
+        state["lessons"] = [
+            {
+                "id": f'{state.get("topic_code", "T01")}-L{lesson_index:02d}',
+                "name": chapter["name"],
+                "sections": [
+                    {
+                        "id": f'{state.get("topic_code", "T01")}-L{lesson_index:02d}-S{section_index:02d}',
+                        "name": subtopic,
+                        "paragraphs": [],
+                    }
+                    for section_index, subtopic in enumerate(
+                        chapter["subtopics"], start=1
+                    )
+                ],
+            }
+            for lesson_index, chapter in enumerate(state["outline"], start=1)
+        ]
+        save_progress(state)
+        return state
+
     chain = make_chain(
         LESSON_PROMPT, LessonListOutput, ["topic"],
         num_of_lesson=str(NUM_OF_LESSON),
@@ -363,6 +461,10 @@ def generate_lessons(state: BookState) -> BookState:
  
  
 def generate_sections(state: BookState) -> BookState:
+    if state.get("outline"):
+        print("[skip] chapter and subtopic names supplied by outline")
+        return state
+
     chain = make_chain(
         SECTION_PROMPT, SectionListOutput,
         ["topic", "lesson_id", "lesson_name"],
@@ -615,7 +717,11 @@ def generate_long_answers(state: BookState) -> BookState:
  
     def process(paragraph: dict, result: dict) -> None:
         items = require_count(
-            result["long_answers"], NUM_OF_LONG_ANSWERS, "long_answers", paragraph["id"]
+            result["long_answers"],
+            NUM_OF_LONG_ANSWERS,
+            "long_answers",
+            paragraph["id"],
+            allow_extra=True,
         )
         answers = [item["answer"].strip() for item in items]
         vectors = embed_texts(answers)
@@ -684,6 +790,11 @@ def main() -> None:
     cli.add_argument("--topic-name", default=None, help="Display name for the topic")
     cli.add_argument("--output", default="book.json", help="Output JSON file")
     cli.add_argument(
+        "--outline",
+        default=None,
+        help="JSON file with fixed chapter names and subtopics",
+    )
+    cli.add_argument(
         "--topic-code", default="T01",
         help="Prefix for generated ids (default T01). Use a different code per topic "
              "so ids stay unique when several books are loaded into one database.",
@@ -693,12 +804,26 @@ def main() -> None:
         help="Ignore any existing output file and start from scratch",
     )
     args = cli.parse_args()
+    outline_data = load_outline(args.outline) if args.outline else None
+    if (
+        outline_data
+        and outline_data.get("topic")
+        and outline_data["topic"].strip().casefold() != args.topic.strip().casefold()
+    ):
+        raise SystemExit(
+            f'Outline topic "{outline_data["topic"]}" does not match "{args.topic}".'
+        )
  
     initial_state: BookState = {
         "topic": args.topic,
-        "topic_name": args.topic_name or args.topic,
+        "topic_name": (
+            args.topic_name
+            or (outline_data.get("name") if outline_data else None)
+            or args.topic
+        ),
         "topic_code": args.topic_code,
         "output_path": args.output,
+        "outline": outline_data["chapters"] if outline_data else [],
         "lessons": [] if args.fresh else load_progress(args.output, args.topic),
     }
  

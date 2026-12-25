@@ -24,7 +24,8 @@
                       "It allows non-contiguous memory blocks for efficient process execution",
                       "It eliminates the need for memory managers entirely"
                     ],
-                    "answer": 1
+                    "answer": 1,
+                    "checksum": "c894a981b0f9d7d8ea5121f678f8ac32"
                   },
                   {
                     "id": "T01-L01-S01-P01-Q02",
@@ -35,7 +36,8 @@
                       "Memory pooling fragmentation",
                       "Dynamic partitioning fragmentation"
                     ],
-                    "answer": 1
+                    "answer": 1,
+                    "checksum": "7cb360203fd7223188ef4ac61430fddc"
                   },
                   {
                     "id": "T01-L01-S01-P01-Q03",
@@ -46,63 +48,74 @@
                       "Because it replaces fixed partitioning entirely without any overhead",
                       "Because it prioritizes process speed over memory efficiency"
                     ],
-                    "answer": 1
+                    "answer": 1,
+                    "checksum": "a614ff313840f26bd933baa428ad75a2"
                   }
                 ],
                 "fill_in_the_blanks": [
                   {
                     "id": "T01-L01-S01-P01-FIB01",
                     "question": "Fixed partitioning divides physical memory into __________ segments.",
-                    "answer": "fixed-size"
+                    "answer": "fixed-size",
+                    "checksum": "7fc87828dc2df568ad86a38cca86cc60"
                   },
                   {
                     "id": "T01-L01-S01-P01-FIB02",
                     "question": "In dynamic partitioning, __________ fragmentation occurs when unused portions of allocated memory become isolated.",
-                    "answer": "memory"
+                    "answer": "memory",
+                    "checksum": "b17049d441ae7b1ab6eeafdae302e8e3"
                   },
                   {
                     "id": "T01-L01-S01-P01-FIB03",
                     "question": "The two types of fragmentation mentioned in the paragraph are __________ and external fragmentation.",
-                    "answer": "internal"
+                    "answer": "internal",
+                    "checksum": "46bc14ec1349c6fc99cbee69b97ca0dc"
                   }
                 ],
                 "match_the_columns": [
                   {
                     "id": "T01-L01-S01-P01-MT01",
                     "column_a": "Fixed partitioning",
-                    "column_b": "Divides physical memory into fixed-size segments, simplifying allocation but risking underutilization due to fragmentation"
+                    "column_b": "Divides physical memory into fixed-size segments, simplifying allocation but risking underutilization due to fragmentation",
+                    "checksum": "d65ae079d3fefe49c89cea9773ec8140"
                   },
                   {
                     "id": "T01-L01-S01-P01-MT02",
                     "column_a": "Dynamic partitioning",
-                    "column_b": "Allocates memory on-demand, reducing wasted space but complicating fragmentation by isolating unused portions of allocated memory"
+                    "column_b": "Allocates memory on-demand, reducing wasted space but complicating fragmentation by isolating unused portions of allocated memory",
+                    "checksum": "d32a81b2f417467ccad6766ade3351ab"
                   },
                   {
                     "id": "T01-L01-S01-P01-MT03",
                     "column_a": "Internal fragmentation",
-                    "column_b": "Unused space within allocated memory blocks that occurs when processes do not perfectly fit into allocated segments"
+                    "column_b": "Unused space within allocated memory blocks that occurs when processes do not perfectly fit into allocated segments",
+                    "checksum": "273efecfa1a1c2e14ce9ad0bc4b33121"
                   },
                   {
                     "id": "T01-L01-S01-P01-MT04",
                     "column_a": "External fragmentation",
-                    "column_b": "Unused memory between free blocks that prevents processes from being allocated contiguous space"
+                    "column_b": "Unused memory between free blocks that prevents processes from being allocated contiguous space",
+                    "checksum": "08c19d41fbf0099022100bddb0fb96c4"
                   }
                 ],
                 "true_false": [
                   {
                     "id": "T01-L01-S01-P01-TF01",
                     "statement": "Fixed partitioning allocates physical memory in fixed-size segments, which simplifies allocation but can lead to wasted space due to fragmentation.",
-                    "answer": true
+                    "answer": true,
+                    "checksum": "392bd2c8bdb150bf0b00bc7738c810cc"
                   },
                   {
                     "id": "T01-L01-S01-P01-TF02",
                     "statement": "Dynamic partitioning always reduces memory fragmentation compared to fixed partitioning.",
-                    "answer": false
+                    "answer": false,
+                    "checksum": "e134168824e87249b09cf13580a39fea"
                   },
                   {
                     "id": "T01-L01-S01-P01-TF03",
                     "statement": "Fragmentation in memory management, whether internal or external, directly increases the need for larger memory requests, wasting resources and causing overhead for memory management systems.",
-                    "answer": true
+                    "answer": true,
+                    "checksum": "77df71cc151da06575745b745b017bee"
                   }
                 ],
                 "short_answers": [
@@ -879,7 +892,8 @@
                       -0.054163,
                       -0.004108,
                       -0.039884
-                    ]
+                    ],
+                    "checksum": "c36ebdba434f1e81e4de299a98865953"
                   },
                   {
                     "id": "T01-L01-S01-P01-SA02",
@@ -1654,7 +1668,8 @@
                       -0.018952,
                       0.007647,
                       -0.038473
-                    ]
+                    ],
+                    "checksum": "d2036f34b2314dd1d420a82e60a7edd4"
                   }
                 ],
                 "long_answers": [
@@ -2431,10 +2446,12 @@
                       -0.037765,
                       0.013953,
                       -0.031296
-                    ]
+                    ],
+                    "checksum": "0d3754588fd0ca3847c03a71fa9abbd9"
                   }
                 ]
-              }
+              },
+              "checksum": "1f6ec65a55351fa6512169a55525d8eb"
             },
             {
               "id": "T01-L01-S01-P02",
@@ -2450,7 +2467,8 @@
                       "Swapping",
                       "Virtual address translation"
                     ],
-                    "answer": 2
+                    "answer": 2,
+                    "checksum": "25a6fb39f95369cdf872b389060d97fc"
                   },
                   {
                     "id": "T01-L01-S01-P02-Q02",
@@ -2461,7 +2479,8 @@
                       "First-fit",
                       "Contiguous allocation (general)"
                     ],
-                    "answer": 0
+                    "answer": 0,
+                    "checksum": "b51784c668d49835dbe2d8223368c779"
                   },
                   {
                     "id": "T01-L01-S01-P02-Q03",
@@ -2472,63 +2491,74 @@
                       "Swapping buffer",
                       "External fragmentation manager"
                     ],
-                    "answer": 1
+                    "answer": 1,
+                    "checksum": "a2ab4d2c78f796c45c97f463e7b8bfed"
                   }
                 ],
                 "fill_in_the_blanks": [
                   {
                     "id": "T01-L01-S01-P02-FIB01",
                     "question": "In virtual memory systems, inactive pages are temporarily stored on disk through the process called __________.",
-                    "answer": "swapping"
+                    "answer": "swapping",
+                    "checksum": "7c2e750f24d7e45890b96a4c9d03ed00"
                   },
                   {
                     "id": "T01-L01-S01-P02-FIB02",
                     "question": "To address ___________ fragmentation in physical memory, allocation algorithms like best-fit or first-fit are used.",
-                    "answer": "external"
+                    "answer": "external",
+                    "checksum": "868fb9d14307d799ef3a13893b6b4fb6"
                   },
                   {
                     "id": "T01-L01-S01-P02-FIB03",
                     "question": "Memory management units (MMUs) and ___________ facilitate the mapping between virtual and physical addresses.",
-                    "answer": "page tables"
+                    "answer": "page tables",
+                    "checksum": "7d720f77c405a53cfa12a923f45217b3"
                   }
                 ],
                 "match_the_columns": [
                   {
                     "id": "T01-L01-S01-P02-MT01",
                     "column_a": "Virtual memory abstraction",
-                    "column_b": "Abstracting RAM into a larger logical address space to enable execution of processes even when their working set is not fully in physical memory"
+                    "column_b": "Abstracting RAM into a larger logical address space to enable execution of processes even when their working set is not fully in physical memory",
+                    "checksum": "2f8a20c1fcbc30b04cdc49ad6ab989a2"
                   },
                   {
                     "id": "T01-L01-S01-P02-MT02",
                     "column_a": "Swapping technique",
-                    "column_b": "Temporarily storing inactive pages on disk and loading them back into RAM when needed"
+                    "column_b": "Temporarily storing inactive pages on disk and loading them back into RAM when needed",
+                    "checksum": "e8b90badd910a8f26de7d83edc2f545a"
                   },
                   {
                     "id": "T01-L01-S01-P02-MT03",
                     "column_a": "External fragmentation",
-                    "column_b": "Wasted contiguous memory space addressed by algorithms like best-fit, worst-fit, or first-fit"
+                    "column_b": "Wasted contiguous memory space addressed by algorithms like best-fit, worst-fit, or first-fit",
+                    "checksum": "6017a4a6915177aab0485a58148ec83f"
                   },
                   {
                     "id": "T01-L01-S01-P02-MT04",
                     "column_a": "Memory Management Unit (MMU) and page tables",
-                    "column_b": "Facilitates efficient mapping between virtual and physical addresses for seamless process execution"
+                    "column_b": "Facilitates efficient mapping between virtual and physical addresses for seamless process execution",
+                    "checksum": "8c333e9b3b621b78f1dcfc4d2d94d4f2"
                   }
                 ],
                 "true_false": [
                   {
                     "id": "T01-L01-S01-P02-TF01",
                     "statement": "Virtual memory systems allow processes to execute even when their entire working set is fully loaded into physical memory.",
-                    "answer": false
+                    "answer": false,
+                    "checksum": "20b781cc3a33d56734c8ea98433643c7"
                   },
                   {
                     "id": "T01-L01-S01-P02-TF02",
                     "statement": "External fragmentation in physical memory is managed by swapping inactive pages to disk.",
-                    "answer": false
+                    "answer": false,
+                    "checksum": "d7f2793f70c34c6e4da46c41733d8bd9"
                   },
                   {
                     "id": "T01-L01-S01-P02-TF03",
                     "statement": "Memory management units (MMUs) and page tables are used to efficiently map virtual addresses to physical addresses in virtual memory systems.",
-                    "answer": true
+                    "answer": true,
+                    "checksum": "8cbe1a484ceaf8e85f395deb723da0bb"
                   }
                 ],
                 "short_answers": [
@@ -3305,7 +3335,8 @@
                       -0.030778,
                       -0.050536,
                       0.023842
-                    ]
+                    ],
+                    "checksum": "10839e90bf74185dc217bca2b4af55f2"
                   },
                   {
                     "id": "T01-L01-S01-P02-SA02",
@@ -4080,7 +4111,8 @@
                       -0.008756,
                       -0.014593,
                       -0.014787
-                    ]
+                    ],
+                    "checksum": "6ad6c8802798c3b0cf5ea2a92b03425b"
                   }
                 ],
                 "long_answers": [
@@ -4857,12 +4889,15 @@
                       -0.04649,
                       0.003841,
                       -0.013092
-                    ]
+                    ],
+                    "checksum": "48bfe702a3baf851c3b81d48af5d2f7e"
                   }
                 ]
-              }
+              },
+              "checksum": "313f230c97e116947c7bc19bac8dd01e"
             }
-          ]
+          ],
+          "checksum": "6f31e4cf1b48b8b5629d4e43f9afc4e5"
         },
         {
           "id": "T01-L01-S02",
@@ -4882,7 +4917,8 @@
                       "To eliminate the need for hardware support like page tables",
                       "To replace physical memory entirely with virtual memory"
                     ],
-                    "answer": 1
+                    "answer": 1,
+                    "checksum": "1512fd59328678ad1c58f3bc7f6a10ec"
                   },
                   {
                     "id": "T01-L01-S02-P01-Q02",
@@ -4893,7 +4929,8 @@
                       "The isolation of each process’s virtual memory space from the OS’s physical memory",
                       "The use of fixed-size blocks called sectors instead of pages"
                     ],
-                    "answer": 2
+                    "answer": 2,
+                    "checksum": "b678669a0738eb67d41ca7938eef3455"
                   },
                   {
                     "id": "T01-L01-S02-P01-Q03",
@@ -4904,63 +4941,74 @@
                       "Via a fixed allocation of disk space for each process",
                       "Through a random mapping algorithm without any structure"
                     ],
-                    "answer": 1
+                    "answer": 1,
+                    "checksum": "d67109c352a2c49a6fa8ac2bc5b83dec"
                   }
                 ],
                 "fill_in_the_blanks": [
                   {
                     "id": "T01-L01-S02-P01-FIB01",
                     "question": "Virtual memory leverages the disk as an extension of memory through the process called __________.",
-                    "answer": "swapping"
+                    "answer": "swapping",
+                    "checksum": "93112d630bf20cd08792edb5c80784ee"
                   },
                   {
                     "id": "T01-L01-S02-P01-FIB02",
                     "question": "The __________ separates the logical address space (perceived by applications) from the physical address space (actual RAM).",
-                    "answer": "abstraction"
+                    "answer": "abstraction",
+                    "checksum": "4e4be47f792501c6b051ed08898bc7dc"
                   },
                   {
                     "id": "T01-L01-S02-P01-FIB03",
                     "question": "The virtual address space is divided into fixed-size blocks known as __________.",
-                    "answer": "pages"
+                    "answer": "pages",
+                    "checksum": "c752d65906e1c7ca01792f000149e1e4"
                   }
                 ],
                 "match_the_columns": [
                   {
                     "id": "T01-L01-S02-P01-MT01",
                     "column_a": "Virtual address space",
-                    "column_b": "The logical memory space perceived by applications that can extend beyond available RAM, managed by the OS to abstract physical memory."
+                    "column_b": "The logical memory space perceived by applications that can extend beyond available RAM, managed by the OS to abstract physical memory.",
+                    "checksum": "b3dd8a0d9b9b1162cfc2202126342e2d"
                   },
                   {
                     "id": "T01-L01-S02-P01-MT02",
                     "column_a": "Physical address space",
-                    "column_b": "The actual RAM that stores data, distinct from the virtual address space and managed by the operating system’s memory manager."
+                    "column_b": "The actual RAM that stores data, distinct from the virtual address space and managed by the operating system’s memory manager.",
+                    "checksum": "48a4e4793ee0ce9ae445eb3259b0f722"
                   },
                   {
                     "id": "T01-L01-S02-P01-MT03",
                     "column_a": "Page tables",
-                    "column_b": "Hardware-supported structures that map virtual pages to physical frames, enabling virtual memory translation."
+                    "column_b": "Hardware-supported structures that map virtual pages to physical frames, enabling virtual memory translation.",
+                    "checksum": "b70efe584874454f1ab3a7fa98d47c12"
                   },
                   {
                     "id": "T01-L01-S02-P01-MT04",
                     "column_a": "Swapping",
-                    "column_b": "A technique where processes are temporarily moved from RAM to disk to free up physical memory, leveraging disk storage as an extension."
+                    "column_b": "A technique where processes are temporarily moved from RAM to disk to free up physical memory, leveraging disk storage as an extension.",
+                    "checksum": "4cd80e2348fcf6c62b6f596b3079b4ee"
                   }
                 ],
                 "true_false": [
                   {
                     "id": "T01-L01-S02-P01-TF01",
                     "statement": "Virtual memory allows applications to execute using addresses that exceed the available physical RAM by leveraging disk storage as an extension.",
-                    "answer": true
+                    "answer": true,
+                    "checksum": "de605d64708eae60f0e65726e7a0c3a2"
                   },
                   {
                     "id": "T01-L01-S02-P01-TF02",
                     "statement": "Virtual memory relies solely on hardware support without any involvement of software page table entries.",
-                    "answer": false
+                    "answer": false,
+                    "checksum": "853b2d900b23395b904ba9a12eeba483"
                   },
                   {
                     "id": "T01-L01-S02-P01-TF03",
                     "statement": "The virtual address space is divided into fixed-size blocks called pages, which are mapped to physical frames of the same size through page tables and software management.",
-                    "answer": true
+                    "answer": true,
+                    "checksum": "fbe1c888e52ba0929751dc40f3e69dd5"
                   }
                 ],
                 "short_answers": [
@@ -5737,7 +5785,8 @@
                       -0.069899,
                       -0.029816,
                       -0.058575
-                    ]
+                    ],
+                    "checksum": "9ed98c5fdaa76d90b87ca991dba2e964"
                   },
                   {
                     "id": "T01-L01-S02-P01-SA02",
@@ -6512,7 +6561,8 @@
                       -0.043413,
                       -0.007727,
                       0.001044
-                    ]
+                    ],
+                    "checksum": "bf861c92009bbc1b52af29b3873bb93d"
                   }
                 ],
                 "long_answers": [
@@ -7289,10 +7339,12 @@
                       -0.060306,
                       -0.03713,
                       -0.010133
-                    ]
+                    ],
+                    "checksum": "96df254fd13f3f67b4dfca220213e38f"
                   }
                 ]
-              }
+              },
+              "checksum": "d8d4360fa44aa95dfae48a7ec2547672"
             },
             {
               "id": "T01-L01-S02-P02",
@@ -7308,7 +7360,8 @@
                       "To cache frequently used system files",
                       "To manage hardware cache prefetching"
                     ],
-                    "answer": 2
+                    "answer": 2,
+                    "checksum": "964ed42786acb404054064843531c685"
                   },
                   {
                     "id": "T01-L01-S02-P02-Q02",
@@ -7319,7 +7372,8 @@
                       "Page table invalidation",
                       "FIFO replacement algorithm"
                     ],
-                    "answer": 1
+                    "answer": 1,
+                    "checksum": "d24e46445018c6ef48c5d9d92bcaf2e4"
                   },
                   {
                     "id": "T01-L01-S02-P02-Q03",
@@ -7330,63 +7384,74 @@
                       "A page fault occurs, triggering a disk read to load the page",
                       "The OS switches to a different replacement algorithm automatically"
                     ],
-                    "answer": 2
+                    "answer": 2,
+                    "checksum": "19022b0d6e2a0c05e6b23110f9635b8c"
                   }
                 ],
                 "fill_in_the_blanks": [
                   {
                     "id": "T01-L01-S02-P02-FIB01",
                     "question": "In virtual memory systems, the process of translating a __________ page number to a physical frame number is managed by the page table.",
-                    "answer": "virtual"
+                    "answer": "virtual",
+                    "checksum": "7437e6675440ecf55e28631999212aba"
                   },
                   {
                     "id": "T01-L01-S02-P02-FIB02",
                     "question": "Demand paging is a technique that loads pages into physical memory only when a process __________ them.",
-                    "answer": "accesses"
+                    "answer": "accesses",
+                    "checksum": "c8f4b50eacd88c784a0a6e69b0457d42"
                   },
                   {
                     "id": "T01-L01-S02-P02-FIB03",
                     "question": "The __________ algorithm is an example of a replacement strategy that removes the least recently used page from memory when a swap is needed.",
-                    "answer": "LRU"
+                    "answer": "LRU",
+                    "checksum": "a08c88556e1c7aec2d2c44608b1c2e98"
                   }
                 ],
                 "match_the_columns": [
                   {
                     "id": "T01-L01-S02-P02-MT01",
                     "column_a": "Logical address space",
-                    "column_b": "Generated by the CPU during execution in virtual memory systems"
+                    "column_b": "Generated by the CPU during execution in virtual memory systems",
+                    "checksum": "a7134385a2d7e5cc096e870a0ccc4003"
                   },
                   {
                     "id": "T01-L01-S02-P02-MT02",
                     "column_a": "Page table",
-                    "column_b": "Mapping mechanism that translates virtual page numbers to physical frame numbers"
+                    "column_b": "Mapping mechanism that translates virtual page numbers to physical frame numbers",
+                    "checksum": "a94adadb0b1b9c461e4c840f6f042280"
                   },
                   {
                     "id": "T01-L01-S02-P02-MT03",
                     "column_a": "Page fault",
-                    "column_b": "Event occurring when a process requests a page not currently in RAM, triggering a disk read"
+                    "column_b": "Event occurring when a process requests a page not currently in RAM, triggering a disk read",
+                    "checksum": "ca76ed87581f80b1c2680c9401847965"
                   },
                   {
                     "id": "T01-L01-S02-P02-MT04",
                     "column_a": "Demand paging",
-                    "column_b": "Memory management technique that loads pages into physical memory only when needed"
+                    "column_b": "Memory management technique that loads pages into physical memory only when needed",
+                    "checksum": "3eb004fc5438679a7afce6fa5cf33dbd"
                   }
                 ],
                 "true_false": [
                   {
                     "id": "T01-L01-S02-P02-TF01",
                     "statement": "The logical address space in virtual memory is entirely separate from the physical address space, requiring explicit translation via hardware or software.",
-                    "answer": true
+                    "answer": true,
+                    "checksum": "e4f3460dfcf4cf6c22e204993dcb99ae"
                   },
                   {
                     "id": "T01-L01-S02-P02-TF02",
                     "statement": "Paging ensures a one-to-one mapping between virtual pages and physical frames, but does not guarantee that every logical page will always have a corresponding physical frame in RAM.",
-                    "answer": true
+                    "answer": true,
+                    "checksum": "d89ea506ccbb989de4b513941bc063cc"
                   },
                   {
                     "id": "T01-L01-S02-P02-TF03",
                     "statement": "Page faults occur only when a process attempts to access a page that is already loaded into RAM, causing the OS to discard it immediately for swapping out another process’s data.",
-                    "answer": false
+                    "answer": false,
+                    "checksum": "5f2ae8bb180e68c4b4f04361957b45e7"
                   }
                 ],
                 "short_answers": [
@@ -8163,7 +8228,8 @@
                       -0.050163,
                       -0.049158,
                       -0.015878
-                    ]
+                    ],
+                    "checksum": "9ba5a24102c97b0c630cb70d51392252"
                   },
                   {
                     "id": "T01-L01-S02-P02-SA02",
@@ -8938,7 +9004,8 @@
                       -0.0601,
                       0.005541,
                       -0.013427
-                    ]
+                    ],
+                    "checksum": "fc9b6d550f013f0826ed27feafa8c0af"
                   }
                 ],
                 "long_answers": [
@@ -9715,12 +9782,15 @@
                       -0.045707,
                       -0.017288,
                       -0.012898
-                    ]
+                    ],
+                    "checksum": "1c9626d7f63cff30cf7a28cd4813770c"
                   }
                 ]
-              }
+              },
+              "checksum": "a3faf5325f9a62477fba865dcc3f716c"
             }
-          ]
+          ],
+          "checksum": "1779a3ff22062265a41361bad89d8484"
         },
         {
           "id": "T01-L01-S03",
@@ -9740,7 +9810,8 @@
                       "To act as a high-speed cache for frequently used system files",
                       "To replace RAM entirely when the system runs out of capacity"
                     ],
-                    "answer": 1
+                    "answer": 1,
+                    "checksum": "322dca39ab6a99aa6b20be75c593a8a3"
                   },
                   {
                     "id": "T01-L01-S03-P01-Q02",
@@ -9751,7 +9822,8 @@
                       "The disk controller",
                       "The process table"
                     ],
-                    "answer": 1
+                    "answer": 1,
+                    "checksum": "1e8d89b24dbf03a354e7fd5ebf2dc97d"
                   },
                   {
                     "id": "T01-L01-S03-P01-Q03",
@@ -9762,63 +9834,74 @@
                       "Because disk I/O latency is reduced when swapping occurs on a different physical storage medium",
                       "Because NVMe drives eliminate the need for page faults entirely"
                     ],
-                    "answer": 2
+                    "answer": 2,
+                    "checksum": "4a6104293dc2a0c29bade5438de37a80"
                   }
                 ],
                 "fill_in_the_blanks": [
                   {
                     "id": "T01-L01-S03-P01-FIB01",
                     "question": "When an operating system moves inactive pages from RAM to swap space, it is attempting to manage __________ to prevent system halts during memory shortages.",
-                    "answer": "memory pressure"
+                    "answer": "memory pressure",
+                    "checksum": "86f6907e1610c394509edda21d12fb37"
                   },
                   {
                     "id": "T01-L01-S03-P01-FIB02",
                     "question": "The __________ unit monitors page faults and decides which inactive pages should be swapped out to free physical memory.",
-                    "answer": "memory management unit"
+                    "answer": "memory management unit",
+                    "checksum": "be03da920c6557306f95ddf61d09610e"
                   },
                   {
                     "id": "T01-L01-S03-P01-FIB03",
                     "question": "High __________ in swap space operations can lead to increased latency, especially in systems with high disk I/O contention.",
-                    "answer": "contention"
+                    "answer": "contention",
+                    "checksum": "5ca8ab63fcd6422f1ea28ec694d1112a"
                   }
                 ],
                 "match_the_columns": [
                   {
                     "id": "T01-L01-S03-P01-MT01",
                     "column_a": "Swap space",
-                    "column_b": "A secondary disk storage area that temporarily holds inactive pages from RAM to manage memory shortages"
+                    "column_b": "A secondary disk storage area that temporarily holds inactive pages from RAM to manage memory shortages",
+                    "checksum": "a1fbbadcd8b38ef0fe200e9294af6ec6"
                   },
                   {
                     "id": "T01-L01-S03-P01-MT02",
                     "column_a": "Page faults",
-                    "column_b": "Events triggered by the OS’s memory management unit when a page is needed in RAM but is not currently available, prompting a page replacement from swap space"
+                    "column_b": "Events triggered by the OS’s memory management unit when a page is needed in RAM but is not currently available, prompting a page replacement from swap space",
+                    "checksum": "7afa0c44cc7c12e77dcf0731c0e3b16e"
                   },
                   {
                     "id": "T01-L01-S03-P01-MT03",
                     "column_a": "Physical memory freeing mechanism",
-                    "column_b": "Transferring inactive pages from RAM to swap space to free up memory for critical tasks"
+                    "column_b": "Transferring inactive pages from RAM to swap space to free up memory for critical tasks",
+                    "checksum": "9d576911f119c13246de4602c9701bf9"
                   },
                   {
                     "id": "T01-L01-S03-P01-MT04",
                     "column_a": "Swap space performance impact",
-                    "column_b": "Disk I/O latency introduced by swapping operations, especially in systems with high memory contention"
+                    "column_b": "Disk I/O latency introduced by swapping operations, especially in systems with high memory contention",
+                    "checksum": "bbfa29faa1a1479246f0cbb342f63e0d"
                   }
                 ],
                 "true_false": [
                   {
                     "id": "T01-L01-S03-P01-TF01",
                     "statement": "Swap space is used exclusively to store active pages of processes that are currently running in RAM.",
-                    "answer": false
+                    "answer": false,
+                    "checksum": "582e85ec2157a5367198ebcdcd4284b5"
                   },
                   {
                     "id": "T01-L01-S03-P01-TF02",
                     "statement": "The operating system’s memory management unit (MMU) monitors page faults and triggers page replacements when swap space is used to free physical memory.",
-                    "answer": true
+                    "answer": true,
+                    "checksum": "6be15f1a7c168c1e1fc23ceb8c45ef01"
                   },
                   {
                     "id": "T01-L01-S03-P01-TF03",
                     "statement": "Using swap space on a separate SSD/NVMe drive improves performance compared to using it on the same disk as the OS due to lower latency in disk I/O operations.",
-                    "answer": false
+                    "answer": false,
+                    "checksum": "8c668024008225c63389b84690ab96a7"
                   }
                 ],
                 "short_answers": [
@@ -10595,7 +10678,8 @@
                       -0.062909,
                       0.00132,
                       -0.02019
-                    ]
+                    ],
+                    "checksum": "0366fc9e8720e6a398f20b691645bb7a"
                   },
                   {
                     "id": "T01-L01-S03-P01-SA02",
@@ -11370,7 +11454,8 @@
                       -0.052496,
                       -0.030843,
                       0.012583
-                    ]
+                    ],
+                    "checksum": "840832ea1ac91167a0979b9960844246"
                   }
                 ],
                 "long_answers": [
@@ -12147,10 +12232,12 @@
                       -0.063272,
                       -0.025608,
                       0.005692
-                    ]
+                    ],
+                    "checksum": "642b011de2372a0dc2862ab1b4822fe9"
                   }
                 ]
-              }
+              },
+              "checksum": "de6d49521360fe147a82648e54d6324c"
             },
             {
               "id": "T01-L01-S03-P02",
@@ -12166,7 +12253,8 @@
                       "It eliminates the need for page replacement algorithms",
                       "It guarantees zero page faults during execution"
                     ],
-                    "answer": 1
+                    "answer": 1,
+                    "checksum": "d3d3b9fbbeea1f2fcf73e646e7f1ac42"
                   },
                   {
                     "id": "T01-L01-S03-P02-Q02",
@@ -12177,7 +12265,8 @@
                       "Employing Belady’s algorithm for page replacement",
                       "Optimizing page replacement policies"
                     ],
-                    "answer": 2
+                    "answer": 2,
+                    "checksum": "7f68dc9bb0e77cfa77348f31298c4cc2"
                   },
                   {
                     "id": "T01-L01-S03-P02-Q03",
@@ -12188,63 +12277,74 @@
                       "It eliminates the need for swap space entirely",
                       "It guarantees no memory leaks in processes"
                     ],
-                    "answer": 1
+                    "answer": 1,
+                    "checksum": "600f46ce273a874569da207464280703"
                   }
                 ],
                 "fill_in_the_blanks": [
                   {
                     "id": "T01-L01-S03-P02-FIB01",
                     "question": "Demand paging reduces overhead by avoiding the need to maintain __________ pages in RAM that are not currently in use.",
-                    "answer": "unused"
+                    "answer": "unused",
+                    "checksum": "436d7a061d1d9f256d79107606204748"
                   },
                   {
                     "id": "T01-L01-S03-P02-FIB02",
                     "question": "A common consequence of demand paging is the occurrence of __________, where a process pauses briefly to fetch a missing page from disk.",
-                    "answer": "page faults"
+                    "answer": "page faults",
+                    "checksum": "950661fae843c05a2fd00eba0a6c8382"
                   },
                   {
                     "id": "T01-L01-S03-P02-FIB03",
                     "question": "Thrashing can be reduced by improving __________ policies or increasing physical memory capacity.",
-                    "answer": "page replacement"
+                    "answer": "page replacement",
+                    "checksum": "9f1c905afd673038342580deae8f8f63"
                   }
                 ],
                 "match_the_columns": [
                   {
                     "id": "T01-L01-S03-P02-MT01",
                     "column_a": "Demand paging",
-                    "column_b": "A memory management technique that dynamically loads pages into RAM only when required by a process, reducing unused page overhead in physical memory"
+                    "column_b": "A memory management technique that dynamically loads pages into RAM only when required by a process, reducing unused page overhead in physical memory",
+                    "checksum": "48c86a9a80b9915c9f72ef7f40d8951d"
                   },
                   {
                     "id": "T01-L01-S03-P02-MT02",
                     "column_a": "Page fault",
-                    "column_b": "The momentary halt in process execution when a requested page is not found in RAM, caused by demand paging"
+                    "column_b": "The momentary halt in process execution when a requested page is not found in RAM, caused by demand paging",
+                    "checksum": "392599df4adbc7af7d9b349d5f6b50c2"
                   },
                   {
                     "id": "T01-L01-S03-P02-MT03",
                     "column_a": "Page replacement algorithms",
-                    "column_b": "Strategies (e.g., Belady’s, LRU, FIFO) used by OS to select pages to evict from memory when space is needed"
+                    "column_b": "Strategies (e.g., Belady’s, LRU, FIFO) used by OS to select pages to evict from memory when space is needed",
+                    "checksum": "9c063b010e5f67f0d90a6ba8f4e638e1"
                   },
                   {
                     "id": "T01-L01-S03-P02-MT04",
                     "column_a": "Thrashing",
-                    "column_b": "A performance issue where the system spends excessive time swapping pages in/out rather than executing useful work"
+                    "column_b": "A performance issue where the system spends excessive time swapping pages in/out rather than executing useful work",
+                    "checksum": "456c155bfdf63ae268e2d07c7e8c3597"
                   }
                 ],
                 "true_false": [
                   {
                     "id": "T01-L01-S03-P02-TF01",
                     "statement": "Demand paging preloads entire program segments into RAM upfront to ensure immediate execution, reducing the need for page faults.",
-                    "answer": false
+                    "answer": false,
+                    "checksum": "4e0876fb61ba16e4d51a41e9ab2a0423"
                   },
                   {
                     "id": "T01-L01-S03-P02-TF02",
                     "statement": "Demand paging can lead to thrashing when the system frequently swaps pages in and out, causing excessive CPU idle time.",
-                    "answer": true
+                    "answer": true,
+                    "checksum": "799936335795249a9d79d6a73f2d0673"
                   },
                   {
                     "id": "T01-L01-S03-P02-TF03",
                     "statement": "Modern operating systems use Belady’s algorithm exclusively for page replacement to ensure optimal performance without any trade-offs.",
-                    "answer": false
+                    "answer": false,
+                    "checksum": "45d9319c0d4d1c04621928e8bd96ec3a"
                   }
                 ],
                 "short_answers": [
@@ -13021,7 +13121,8 @@
                       -0.044413,
                       0.006202,
                       -0.052504
-                    ]
+                    ],
+                    "checksum": "b4b8f99ac660813fc65b004d79faf263"
                   },
                   {
                     "id": "T01-L01-S03-P02-SA02",
@@ -13796,7 +13897,8 @@
                       -0.022046,
                       -0.006219,
                       -0.031499
-                    ]
+                    ],
+                    "checksum": "0c95f6420fddb00bff9791522accc492"
                   }
                 ],
                 "long_answers": [
@@ -14573,14 +14675,19 @@
                       -0.036403,
                       -0.004805,
                       -0.045112
-                    ]
+                    ],
+                    "checksum": "9f1320dbb13519635a43e853cff14362"
                   }
                 ]
-              }
+              },
+              "checksum": "5226f3d3eb0be57f17474f78ea6fdf54"
             }
-          ]
+          ],
+          "checksum": "2d162ae19e253504cc4ee3abe80808cf"
         }
-      ]
+      ],
+      "checksum": "14c2eed10206f391dbeebf9309acdaf0"
     }
-  ]
+  ],
+  "checksum": "21ee063c084e5fd36906c94813b5569c"
 }
